@@ -139,14 +139,14 @@ function tick() {
 }
 world.afterEvents.itemUseOn.subscribe(ev=>{
   const p=ev.source;
-  if(ev.itemStack.typeId!=="minecraft:compass") return;
+  if(ev.itemStack.typeId!=="minecraft:compass" && ev.itemStack.typeId!=="pixel_party:set_arena") return;
   const b=ev.block;
   const a={x:Math.floor(b.location.x),y:Math.floor(b.location.y)+1,z:Math.floor(b.location.z)};
   saveArena(a); buildArena();
   tell(p,"Arena saved at " + a.x + ", " + a.y + ", " + a.z + ". Use a clock to start.");
 });
 world.afterEvents.itemUse.subscribe(ev=>{
-  if(ev.itemStack.typeId==="minecraft:clock") startGame();
+  if(ev.itemStack.typeId==="minecraft:clock" || ev.itemStack.typeId==="pixel_party:start_game") startGame();
 });
 world.afterEvents.playerSpawn.subscribe(ev=>{
   loadArena();
