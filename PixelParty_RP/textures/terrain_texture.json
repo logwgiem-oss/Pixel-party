@@ -5,67 +5,67 @@
   "num_mip_levels": 4,
   "texture_data": {
     "pp_red": {
-      "textures": "textures/blocks/concrete_red"
+      "textures": "textures/blocks/pp_red"
     },
     "pp_orange": {
-      "textures": "textures/blocks/concrete_orange"
+      "textures": "textures/blocks/pp_orange"
     },
     "pp_yellow": {
-      "textures": "textures/blocks/concrete_yellow"
+      "textures": "textures/blocks/pp_yellow"
     },
     "pp_lime": {
-      "textures": "textures/blocks/concrete_lime"
+      "textures": "textures/blocks/pp_lime"
     },
     "pp_green": {
-      "textures": "textures/blocks/concrete_green"
+      "textures": "textures/blocks/pp_green"
     },
     "pp_cyan": {
-      "textures": "textures/blocks/concrete_cyan"
+      "textures": "textures/blocks/pp_cyan"
     },
     "pp_light_blue": {
-      "textures": "textures/blocks/concrete_light_blue"
+      "textures": "textures/blocks/pp_light_blue"
     },
     "pp_blue": {
-      "textures": "textures/blocks/concrete_blue"
+      "textures": "textures/blocks/pp_blue"
     },
     "pp_purple": {
-      "textures": "textures/blocks/concrete_purple"
+      "textures": "textures/blocks/pp_purple"
     },
     "pp_magenta": {
-      "textures": "textures/blocks/concrete_magenta"
+      "textures": "textures/blocks/pp_magenta"
     },
     "pp_pink": {
-      "textures": "textures/blocks/concrete_pink"
+      "textures": "textures/blocks/pp_pink"
     },
     "pp_white": {
-      "textures": "textures/blocks/concrete_white"
+      "textures": "textures/blocks/pp_white"
     },
     "pp_light_gray": {
-      "textures": "textures/blocks/concrete_light_gray"
+      "textures": "textures/blocks/pp_light_gray"
     },
     "pp_gray": {
-      "textures": "textures/blocks/concrete_gray"
+      "textures": "textures/blocks/pp_gray"
     },
     "pp_brown": {
-      "textures": "textures/blocks/concrete_brown"
+      "textures": "textures/blocks/pp_brown"
     },
     "pp_black": {
-      "textures": "textures/blocks/concrete_black"
+      "textures": "textures/blocks/pp_black"
     },
     "pp_speed": {
-      "textures": "textures/blocks/gold_block"
+      "textures": "textures/blocks/pp_speed"
     },
     "pp_jump": {
-      "textures": "textures/blocks/slime"
+      "textures": "textures/blocks/pp_jump"
     },
     "pp_shield": {
-      "textures": "textures/blocks/emerald_block"
+      "textures": "textures/blocks/pp_shield"
     },
     "pp_freeze": {
-      "textures": "textures/blocks/packed_ice"
+      "textures": "textures/blocks/pp_freeze"
     },
     "pp_swap": {
-      "textures": "textures/blocks/amethyst_block"
+      "textures": "textures/blocks/pp_swap"
     }
   }
 }

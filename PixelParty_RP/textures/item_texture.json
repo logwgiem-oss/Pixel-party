@@ -3,10 +3,10 @@
   "texture_name": "atlas.items",
   "texture_data": {
     "pp_start": {
-      "textures": "textures/items/clock"
+      "textures": "textures/items/pp_start"
     },
     "pp_set_arena": {
-      "textures": "textures/items/compass"
+      "textures": "textures/items/pp_set_arena"
     }
   }
 }
