@@ -9,8 +9,8 @@ import { world, system, BlockPermutation } from "@minecraft/server";
 const SIZE = 31;
 const HALF = Math.floor(SIZE / 2);
 const COLOURS = [
-  "minecraft:red_concrete", "minecraft:orange_concrete",
-  "minecraft:yellow_concrete", "minecraft:lime_concrete",
+  "pixel_party:red", "pixel_party:orange",
+  "pixel_party:yellow", "minecraft:lime_concrete",
   "minecraft:green_concrete", "minecraft:cyan_concrete",
   "minecraft:light_blue_concrete", "minecraft:blue_concrete",
   "minecraft:purple_concrete", "minecraft:magenta_concrete",
