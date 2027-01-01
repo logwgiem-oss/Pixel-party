@@ -3,25 +3,25 @@
   "header": {
     "name": "Pixel Party - Resource Pack",
     "description": "Textures for Pixel Party custom colour and ability blocks.",
-    "uuid": "736012e3-a49e-401d-a615-0f43892a40cc",
+    "uuid": "4f2a8c71-9d36-4b0e-a517-3c8f6d2e1b90",
     "version": [
       1,
-      0,
+      1,
       0
     ],
     "min_engine_version": [
       1,
-      21,
-      80
+      26,
+      70
     ]
   },
   "modules": [
     {
       "type": "resources",
-      "uuid": "efb0b035-0d30-4412-a7f4-4a7dbba2de23",
+      "uuid": "a71c3e95-8b42-4d6f-9a20-5e1b7c3d8f64",
       "version": [
         1,
-        0,
+        1,
         0
       ]
     }
