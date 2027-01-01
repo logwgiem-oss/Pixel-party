@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Pixel Party Resources",
+    "description": "Resource pack for the Pixel Party Bedrock add-on.",
+    "uuid": "b7f23c8a-3d64-4c6e-a5f1-7d6b1e9a42c0",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "e3a19d62-5b7c-4f10-9c8d-2a6e4f81b305",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "2a90e7bd-cc7e-4b6e-b35d-90e26ef8c271",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}
