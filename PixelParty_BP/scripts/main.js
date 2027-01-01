@@ -116,19 +116,22 @@ function tick() {
     }
     title("§cHOLD ON!", "Unsafe tiles have disappeared!");
   } else if(timer<=0 && phase==="drop") {
-    // Rebuild the floor for the next colour call.
-    buildArena();
+    // Check players against the surviving safe-colour tiles before rebuilding.
     const players=world.getPlayers();
     for(const p of players) {
       if(!alive.has(p.id)) continue;
       const loc=p.location;
-      if(loc.y < arena.y-2 || Math.abs(loc.x-arena.x)>HALF+1 || Math.abs(loc.z-arena.z)>HALF+1) {
+      const bx=Math.floor(loc.x), bz=Math.floor(loc.z);
+      const under=blockAt(bx,arena.y,bz);
+      const onSafeTile=under && safe.includes(under.typeId);
+      if(loc.y < arena.y-2 || !onSafeTile) {
         alive.delete(p.id); tell(p,"§cYou are out!");
         try{p.setGameMode("spectator");}catch{}
       }
     }
     const remaining=players.filter(p=>alive.has(p.id));
     if(remaining.length<=1) { endGame(remaining[0]); return; }
+    buildArena();
     nextRound();
   }
   // Catch players who fall between checks.
