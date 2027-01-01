@@ -146,7 +146,19 @@ world.afterEvents.itemUseOn.subscribe(ev=>{
   tell(p,"Arena saved at " + a.x + ", " + a.y + ", " + a.z + ". Use a clock to start.");
 });
 world.afterEvents.itemUse.subscribe(ev=>{
-  if(ev.itemStack.typeId==="minecraft:clock" || ev.itemStack.typeId==="pixel_party:start_game") startGame();
+  const id = ev.itemStack?.typeId;
+  if(id === "pixel_party:start_game" || id === "minecraft:clock") {
+    startGame();
+    return;
+  }
+  if(id === "pixel_party:set_arena") {
+    const p = ev.source;
+    const loc = p.location;
+    const a = {x:Math.floor(loc.x),y:Math.floor(loc.y)-1,z:Math.floor(loc.z)};
+    saveArena(a);
+    buildArena();
+    tell(p,"Arena set around your position. Use Start Game to play.");
+  }
 });
 function giveControls(player) {
   try {
