@@ -9,12 +9,10 @@ import { world, system, BlockPermutation } from "@minecraft/server";
 const SIZE = 31;
 const HALF = Math.floor(SIZE / 2);
 const COLOURS = [
-  "pixel_party:red", "pixel_party:orange",
-  "pixel_party:yellow", "minecraft:lime_concrete",
-  "minecraft:green_concrete", "minecraft:cyan_concrete",
-  "minecraft:light_blue_concrete", "minecraft:blue_concrete",
-  "minecraft:purple_concrete", "minecraft:magenta_concrete",
-  "minecraft:pink_concrete", "minecraft:white_concrete"
+  "pixel_party:red", "pixel_party:orange", "pixel_party:yellow", "pixel_party:lime",
+  "pixel_party:green", "pixel_party:cyan", "pixel_party:light_blue", "pixel_party:blue",
+  "pixel_party:purple", "pixel_party:magenta", "pixel_party:pink", "pixel_party:white",
+  "pixel_party:light_gray", "pixel_party:gray", "pixel_party:brown", "pixel_party:black"
 ];
 const PROP = "pixel_party_arena";
 let arena = undefined;
