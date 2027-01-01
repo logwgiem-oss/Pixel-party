@@ -1,0 +1,30 @@
+name: Package Pixel Party Add-on
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'PixelParty_BP/**'
+      - 'PixelParty_RP/**'
+      - '.github/workflows/package-addon.yml'
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build behavior pack
+        run: cd PixelParty_BP && zip -r ../PixelParty_BP.mcpack .
+      - name: Build resource pack
+        run: cd PixelParty_RP && zip -r ../PixelParty_RP.mcpack .
+      - name: Build combined add-on
+        run: zip -j PixelParty.mcaddon PixelParty_BP.mcpack PixelParty_RP.mcpack
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Pixel-Party-Bedrock-Add-on
+          path: |
+            PixelParty.mcaddon
+            PixelParty_BP.mcpack
+            PixelParty_RP.mcpack
+          if-no-files-found: error
