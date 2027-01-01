@@ -1,71 +1,71 @@
 {
-  "resource_pack_name": "pixel_party",
+  "resource_pack_name": "Pixel Party",
   "texture_name": "atlas.terrain",
   "padding": 8,
   "num_mip_levels": 4,
   "texture_data": {
     "pp_red": {
-      "textures": "textures/blocks/pp_red"
+      "textures": "textures/blocks/concrete_red"
     },
     "pp_orange": {
-      "textures": "textures/blocks/pp_orange"
+      "textures": "textures/blocks/concrete_orange"
     },
     "pp_yellow": {
-      "textures": "textures/blocks/pp_yellow"
+      "textures": "textures/blocks/concrete_yellow"
     },
     "pp_lime": {
-      "textures": "textures/blocks/pp_lime"
+      "textures": "textures/blocks/concrete_lime"
     },
     "pp_green": {
-      "textures": "textures/blocks/pp_green"
+      "textures": "textures/blocks/concrete_green"
     },
     "pp_cyan": {
-      "textures": "textures/blocks/pp_cyan"
+      "textures": "textures/blocks/concrete_cyan"
     },
     "pp_light_blue": {
-      "textures": "textures/blocks/pp_light_blue"
+      "textures": "textures/blocks/concrete_light_blue"
     },
     "pp_blue": {
-      "textures": "textures/blocks/pp_blue"
+      "textures": "textures/blocks/concrete_blue"
     },
     "pp_purple": {
-      "textures": "textures/blocks/pp_purple"
+      "textures": "textures/blocks/concrete_purple"
     },
     "pp_magenta": {
-      "textures": "textures/blocks/pp_magenta"
+      "textures": "textures/blocks/concrete_magenta"
     },
     "pp_pink": {
-      "textures": "textures/blocks/pp_pink"
+      "textures": "textures/blocks/concrete_pink"
     },
     "pp_white": {
-      "textures": "textures/blocks/pp_white"
+      "textures": "textures/blocks/concrete_white"
     },
     "pp_light_gray": {
-      "textures": "textures/blocks/pp_light_gray"
+      "textures": "textures/blocks/concrete_light_gray"
     },
     "pp_gray": {
-      "textures": "textures/blocks/pp_gray"
+      "textures": "textures/blocks/concrete_gray"
     },
     "pp_brown": {
-      "textures": "textures/blocks/pp_brown"
+      "textures": "textures/blocks/concrete_brown"
     },
     "pp_black": {
-      "textures": "textures/blocks/pp_black"
+      "textures": "textures/blocks/concrete_black"
     },
     "pp_speed": {
-      "textures": "textures/blocks/pp_speed"
+      "textures": "textures/blocks/gold_block"
     },
     "pp_jump": {
-      "textures": "textures/blocks/pp_jump"
+      "textures": "textures/blocks/slime"
     },
     "pp_shield": {
-      "textures": "textures/blocks/pp_shield"
+      "textures": "textures/blocks/emerald_block"
     },
     "pp_freeze": {
-      "textures": "textures/blocks/pp_freeze"
+      "textures": "textures/blocks/packed_ice"
     },
     "pp_swap": {
-      "textures": "textures/blocks/pp_swap"
+      "textures": "textures/blocks/amethyst_block"
     }
   }
 }
