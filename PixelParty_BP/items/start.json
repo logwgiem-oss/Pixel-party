@@ -12,7 +12,12 @@
         "value": "§dPixel Party Start"
       },
       "minecraft:icon": "pp_start",
-      "minecraft:max_stack_size": 1
+      "minecraft:max_stack_size": 1,
+      "minecraft:use_modifiers": {
+        "use_duration": 0.1,
+        "movement_modifier": 1
+      },
+      "minecraft:hand_equipped": true
     }
   }
 }
