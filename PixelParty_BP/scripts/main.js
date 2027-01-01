@@ -1,4 +1,5 @@
 import { world, system, ItemStack } from "@minecraft/server";
+import { ActionFormData } from "@minecraft/server-ui";
 
 /*
  * Pixel Party — classic mode
@@ -145,8 +146,36 @@ world.afterEvents.itemUseOn.subscribe(ev=>{
   saveArena(a); buildArena();
   tell(p,"Arena saved at " + a.x + ", " + a.y + ", " + a.z + ". Use a clock to start.");
 });
+function setArenaAtPlayer(player) {
+  const loc=player.location;
+  const a={x:Math.floor(loc.x),y:Math.floor(loc.y)-1,z:Math.floor(loc.z)};
+  saveArena(a);
+  buildArena();
+  tell(player,"Arena saved beneath you. The 31x31 floor has been generated.");
+}
+function showMainMenu(player) {
+  const form=new ActionFormData()
+    .title("§dPIXEL PARTY")
+    .body("§fClassic mode\n\nSet up your arena, start a match, or read the rules.")
+    .button("§aSet Arena Here\n§7Build the floor around you")
+    .button("§dStart Match\n§7Begin a round")
+    .button("§bHow to Play\n§7Read the rules")
+    .button("§8Close");
+  form.show(player).then(response=>{
+    if(response.canceled) return;
+    system.run(()=>{
+      if(response.selection===0) setArenaAtPlayer(player);
+      else if(response.selection===1) startGame();
+      else if(response.selection===2) {
+        new ActionFormData().title("§dHOW TO PLAY")
+          .body("§f1. Stand where you want the centre of the arena and choose Set Arena Here.\n\n2. The add-on builds a 31x31 coloured floor.\n\n3. Find the announced colour before the other tiles vanish.\n\n4. Stay on a surviving tile to remain in the round.\n\n5. Last player standing wins.")
+          .button("Back").show(player).then(()=>showMainMenu(player)).catch(()=>{});
+      }
+    });
+  }).catch(()=>tell(player,"The Pixel Party menu could not open. Try again in a moment."));
+}
 world.afterEvents.itemUse.subscribe(ev=>{
-  if(ev.itemStack.typeId==="minecraft:clock" || ev.itemStack.typeId==="pixel_party:start_game") startGame();
+  if(ev.itemStack.typeId==="minecraft:clock" || ev.itemStack.typeId==="pixel_party:start_game") showMainMenu(ev.source);
 });
 function giveControls(player) {
   try {
