@@ -1,4 +1,4 @@
-import { world, system, BlockPermutation } from "@minecraft/server";
+import { world, system, ItemStack } from "@minecraft/server";
 
 /*
  * Pixel Party — classic mode
@@ -79,7 +79,7 @@ function startGame() {
   if (!arena) { for(const p of world.getPlayers()) tell(p,"Set the arena first: use a compass on the centre of your floor."); return; }
   if (phase !== "idle") return;
   const players = world.getPlayers();
-  if (players.length < 2) { for(const p of players) tell(p,"At least 2 players are needed to start."); return; }
+  if (players.length < 1) { return; }
   buildArena();
   alive = new Set(players.map(p=>p.id));
   round = 0; phase = "countdown"; timer = 5;
