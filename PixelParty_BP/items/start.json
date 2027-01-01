@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.80",
+  "minecraft:item": {
+    "description": {
+      "identifier": "pixel_party:start_game",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:display_name": {
+        "value": "§dPixel Party Start"
+      },
+      "minecraft:icon": "pp_start",
+      "minecraft:max_stack_size": 1
+    }
+  }
+}
