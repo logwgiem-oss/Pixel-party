@@ -1,4 +1,5 @@
 import { world, system, ItemStack } from "@minecraft/server";
+import { ActionFormData } from "@minecraft/server-ui";
 
 /*
  * Pixel Party — classic mode
@@ -75,6 +76,25 @@ function announceRound() {
   }
   title("§eFIND: §f" + safe.map(colourName).join(" + ").toUpperCase(), "Round " + round);
 }
+function setArenaAtPlayer(player) {
+  const loc = player.location;
+  const a = { x: Math.floor(loc.x), y: Math.floor(loc.y) - 1, z: Math.floor(loc.z) };
+  saveArena(a);
+  tell(player, "Arena centre saved at X " + a.x + ", Y " + a.y + ", Z " + a.z + ". Generating floor...");
+  buildArena();
+}
+function showMainMenu(player) {
+  system.run(() => {
+    new ActionFormData().title("PIXEL PARTY").body("Set up the dance floor or start a match.")
+      .button("Set Arena Here").button("Start Match").button("How to Play")
+      .show(player).then(response => {
+        if (response.canceled) return;
+        if (response.selection === 0) setArenaAtPlayer(player);
+        else if (response.selection === 1) startGame();
+        else if (response.selection === 2) tell(player, "Stand where you want the centre of the floor, choose Set Arena Here, then Start Match. Stay on the announced colour.");
+      }).catch(error => tell(player, "Menu error: " + error));
+  });
+}
 function startGame() {
   if (!arena) { for(const p of world.getPlayers()) tell(p,"Set the arena first: use a compass on the centre of your floor."); return; }
   if (phase !== "idle") return;
@@ -137,28 +157,21 @@ function tick() {
     alive.delete(p.id); tell(p,"§cYou are out!"); try{p.setGameMode("spectator");}catch{}
   }
 }
-world.afterEvents.itemUseOn.subscribe(ev=>{
-  const p=ev.source;
-  if(ev.itemStack.typeId!=="minecraft:compass" && ev.itemStack.typeId!=="pixel_party:set_arena") return;
-  const b=ev.block;
-  const a={x:Math.floor(b.location.x),y:Math.floor(b.location.y)+1,z:Math.floor(b.location.z)};
-  saveArena(a); buildArena();
-  tell(p,"Arena saved at " + a.x + ", " + a.y + ", " + a.z + ". Use a clock to start.");
-});
-world.afterEvents.itemUse.subscribe(ev=>{
-  const id = ev.itemStack?.typeId;
-  if(id === "pixel_party:start_game" || id === "minecraft:clock") {
-    startGame();
-    return;
-  }
-  if(id === "pixel_party:set_arena") {
-    const p = ev.source;
-    const loc = p.location;
-    const a = {x:Math.floor(loc.x),y:Math.floor(loc.y)-1,z:Math.floor(loc.z)};
+world.afterEvents.itemUseOn.subscribe(ev => {
+  const p = ev.source;
+  if (!p || !ev.itemStack) return;
+  if (ev.itemStack.typeId === "minecraft:compass") {
+    const b = ev.block;
+    const a = { x: Math.floor(b.location.x), y: Math.floor(b.location.y) + 1, z: Math.floor(b.location.z) };
     saveArena(a);
+    tell(p, "Arena centre saved at X " + a.x + ", Y " + a.y + ", Z " + a.z + ".");
     buildArena();
-    tell(p,"Arena set around your position. Use Start Game to play.");
+    showMainMenu(p);
   }
+});
+world.afterEvents.itemUse.subscribe(ev => {
+  const id = ev.itemStack && ev.itemStack.typeId;
+  if (id === "pixel_party:start_game" || id === "pixel_party:set_arena" || id === "minecraft:clock") showMainMenu(ev.source);
 });
 function giveControls(player) {
   try {
