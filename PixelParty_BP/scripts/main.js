@@ -148,11 +148,29 @@ world.afterEvents.itemUseOn.subscribe(ev=>{
 world.afterEvents.itemUse.subscribe(ev=>{
   if(ev.itemStack.typeId==="minecraft:clock" || ev.itemStack.typeId==="pixel_party:start_game") startGame();
 });
+function giveControls(player) {
+  try {
+    const inv = player.getComponent("minecraft:inventory")?.container;
+    if (!inv) return;
+    const has = id => {
+      for (let i=0;i<inv.size;i++) {
+        const item=inv.getItem(i);
+        if(item && item.typeId===id) return true;
+      }
+      return false;
+    };
+    if(!has("pixel_party:set_arena")) inv.addItem(new ItemStack("pixel_party:set_arena",1));
+    if(!has("pixel_party:start_game")) inv.addItem(new ItemStack("pixel_party:start_game",1));
+  } catch(e) {
+    tell(player,"Control items unavailable. Use /give @s pixel_party:set_arena and /give @s pixel_party:start_game.");
+  }
+}
 world.afterEvents.playerSpawn.subscribe(ev=>{
   loadArena();
+  system.runTimeout(()=>giveControls(ev.player),20);
   if(ev.initialSpawn) {
-    tell(ev.player,"Welcome to Pixel Party! Use a compass on the centre block to set your arena, then use a clock to start.");
-    if(arena) tell(ev.player,"Saved arena found. Use a clock when everyone is ready.");
+    tell(ev.player,"Welcome to Pixel Party! Use Set Arena on the centre block of your empty arena floor, then use Start Game.");
+    if(arena) tell(ev.player,"Saved arena found. Use Start Game when ready.");
   }
 });
 system.runInterval(tick,1);
