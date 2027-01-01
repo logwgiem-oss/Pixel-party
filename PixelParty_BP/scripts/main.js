@@ -45,25 +45,35 @@ function blockAt(x,y,z) {
 }
 function setBlock(x,y,z,type) {
   const b = blockAt(x,y,z);
-  if (b) { try { b.setType(type); } catch {} }
+  if (!b) return false;
+  try { b.setType(type); return true; } catch (e) { return false; }
+}
+function* buildArenaJob() {
+  if (!arena) return;
+  const y = arena.y, cx = arena.x, cz = arena.z;
+  let placed = 0, failed = 0;
+  // Build one row per job step so a 31x31 arena does not freeze the script.
+  for (let x = -HALF; x <= HALF; x++) {
+    for (let z = -HALF; z <= HALF; z++) {
+      const id = COLOURS[Math.floor(Math.random() * COLOURS.length)];
+      if (setBlock(cx + x, y, cz + z, id)) placed++; else failed++;
+    }
+    yield;
+  }
+  for (let i = -HALF - 1; i <= HALF + 1; i++) {
+    if (setBlock(cx + i, y, cz - HALF - 1, "minecraft:polished_blackstone_bricks")) placed++; else failed++;
+    if (setBlock(cx + i, y, cz + HALF + 1, "minecraft:polished_blackstone_bricks")) placed++; else failed++;
+    if (setBlock(cx - HALF - 1, y, cz + i, "minecraft:polished_blackstone_bricks")) placed++; else failed++;
+    if (setBlock(cx + HALF + 1, y, cz + i, "minecraft:polished_blackstone_bricks")) placed++; else failed++;
+    yield;
+  }
+  title("§dPIXEL PARTY", "Floor build finished: " + placed + " blocks placed; " + failed + " failed.");
+  for (const p of world.getPlayers()) tell(p, "Floor build: " + placed + " blocks placed, " + failed + " failed. Centre: " + cx + ", " + y + ", " + cz + ".");
 }
 function buildArena() {
   if (!arena) return;
-  const d = world.getDimension("overworld");
-  const y = arena.y, cx = arena.x, cz = arena.z;
-  // Clear a bounded 31x31x12 shaft below the dance floor.
-  for (let x=-HALF; x<=HALF; x++) for (let z=-HALF; z<=HALF; z++) {
-    for (let dy=1; dy<=12; dy++) setBlock(cx+x,y-dy,cz+z,"minecraft:air");
-    setBlock(cx+x,y,cz+z,COLOURS[Math.floor(Math.random()*COLOURS.length)]);
-  }
-  // A dark one-block perimeter makes the play area readable.
-  for (let i=-HALF-1;i<=HALF+1;i++) {
-    setBlock(cx+i,y,cz-HALF-1,"minecraft:polished_blackstone_bricks");
-    setBlock(cx+i,y,cz+HALF+1,"minecraft:polished_blackstone_bricks");
-    setBlock(cx-HALF-1,y,cz+i,"minecraft:polished_blackstone_bricks");
-    setBlock(cx+HALF+1,y,cz+i,"minecraft:polished_blackstone_bricks");
-  }
-  title("§dPIXEL PARTY", "Arena saved and floor generated!");
+  try { system.runJob(buildArenaJob()); }
+  catch (e) { for (const p of world.getPlayers()) tell(p, "Floor build error: " + e); }
 }
 function colourName(id) { return id.split(":")[1].replace("_concrete","").replaceAll("_"," "); }
 function announceRound() {
