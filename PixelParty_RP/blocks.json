@@ -1,0 +1,91 @@
+{
+  "format_version": [
+    1,
+    1,
+    0
+  ],
+  "pixel_party:red": {
+    "textures": "pp_red",
+    "sound": "stone"
+  },
+  "pixel_party:orange": {
+    "textures": "pp_orange",
+    "sound": "stone"
+  },
+  "pixel_party:yellow": {
+    "textures": "pp_yellow",
+    "sound": "stone"
+  },
+  "pixel_party:lime": {
+    "textures": "pp_lime",
+    "sound": "stone"
+  },
+  "pixel_party:green": {
+    "textures": "pp_green",
+    "sound": "stone"
+  },
+  "pixel_party:cyan": {
+    "textures": "pp_cyan",
+    "sound": "stone"
+  },
+  "pixel_party:light_blue": {
+    "textures": "pp_light_blue",
+    "sound": "stone"
+  },
+  "pixel_party:blue": {
+    "textures": "pp_blue",
+    "sound": "stone"
+  },
+  "pixel_party:purple": {
+    "textures": "pp_purple",
+    "sound": "stone"
+  },
+  "pixel_party:magenta": {
+    "textures": "pp_magenta",
+    "sound": "stone"
+  },
+  "pixel_party:pink": {
+    "textures": "pp_pink",
+    "sound": "stone"
+  },
+  "pixel_party:white": {
+    "textures": "pp_white",
+    "sound": "stone"
+  },
+  "pixel_party:light_gray": {
+    "textures": "pp_light_gray",
+    "sound": "stone"
+  },
+  "pixel_party:gray": {
+    "textures": "pp_gray",
+    "sound": "stone"
+  },
+  "pixel_party:brown": {
+    "textures": "pp_brown",
+    "sound": "stone"
+  },
+  "pixel_party:black": {
+    "textures": "pp_black",
+    "sound": "stone"
+  },
+  "pixel_party:speed": {
+    "textures": "pp_speed",
+    "sound": "stone"
+  },
+  "pixel_party:jump": {
+    "textures": "pp_jump",
+    "sound": "stone"
+  },
+  "pixel_party:shield": {
+    "textures": "pp_shield",
+    "sound": "stone"
+  },
+  "pixel_party:freeze": {
+    "textures": "pp_freeze",
+    "sound": "stone"
+  },
+  "pixel_party:swap": {
+    "textures": "pp_swap",
+    "sound": "stone"
+  }
+}
