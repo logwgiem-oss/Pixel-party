@@ -1,9 +1,9 @@
 {
   "format_version": 2,
   "header": {
-    "name": "Pixel Party",
-    "description": "Classic colour-survival party game for Minecraft Bedrock flat worlds.",
-    "uuid": "2a90e7bd-cc7e-4b6e-b35d-90e26ef8c271",
+    "name": "Pixel Party - Behaviour Pack",
+    "description": "Classic Pixel Party gameplay and custom blocks.",
+    "uuid": "b4e3a1b9-d9eb-4cab-a710-8a5b0fa3b8b0",
     "version": [
       1,
       0,
@@ -17,9 +17,18 @@
   },
   "modules": [
     {
+      "type": "data",
+      "uuid": "a7c923b1-1234-4544-bb4e-5e1d7a2f1ea5",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
       "type": "script",
       "language": "javascript",
-      "uuid": "a2cb26f3-30e6-47cb-b85d-327a21b88d61",
+      "uuid": "baac45ba-ddbc-4332-ab9a-6dca455407bf",
       "version": [
         1,
         0,
@@ -32,6 +41,14 @@
     {
       "module_name": "@minecraft/server",
       "version": "2.0.0"
+    },
+    {
+      "uuid": "736012e3-a49e-401d-a615-0f43892a40cc",
+      "version": [
+        1,
+        0,
+        0
+      ]
     }
   ]
 }
